@@ -102,6 +102,18 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 
 **Environment:** Python, ComfyUI, Flux, Wan 2.2, LTX-2.5, TRELLIS.2, Blender, ffmpeg, Real-ESRGAN.
 
+### 7. Xunshou - Industrial Equipment Monitor
+**Independent Engineering Project - https://github.com/yidakaitou/xunshou**
+
+- Built a Windows shop-floor monitoring system for CNC machines, designed around the constraint that the operator must not be able to stop collection.
+- Implemented three data defenses before trusting a reading: out-of-range values become "invalid" rather than silently "normal", state changes require N consecutive readings, and identical alarms have a cooldown window.
+- Wrapped the collector as a Windows service using pure ctypes (no pywin32), so it runs under SYSTEM, survives logout, and restarts automatically if killed.
+- Added three-tier exit protection: tray minimize, local admin password, and a remote approval code for when the administrator is off-site.
+- Integrated an optional LLM assistant over any OpenAI-compatible endpoint, restricted to HTTPS or localhost, which allows a local Ollama instance while blocking an SSRF pivot; the module is silent when unconfigured.
+- Fixed a proxy-routing bug in the LLM client: urllib forwarded 127.0.0.1 requests to the system proxy and returned 400, a failure that only appears on machines with a proxy configured.
+
+**Environment:** Python, PySide6, SQLite, Windows service API (ctypes), DPAPI, Ollama, Nuitka.
+
 ## TECHNICAL SKILLS
 
 **Programming & Execution**
