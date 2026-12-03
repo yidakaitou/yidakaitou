@@ -20,6 +20,23 @@ Language models are unreliable in ways that a single accuracy number hides. My p
 
 ## Projects
 
+### [research-agent](https://github.com/yidakaitou/research-agent)
+
+A runnable research agent: it takes a goal, gathers web evidence through validated tool calls, and writes a **verified** report — and it survives being killed mid-run.
+
+```
+goal → decide → validate → execute → observe → checkpoint → verify
+```
+
+- The LLM proposes one JSON action per step; the runtime validates the tool name and argument schema **before** execution. An unknown tool is a hard failure, not a retry.
+- Atomic checkpointing writes **intent before execution and result after**, so a crashed run resumes rather than assuming the in-flight step succeeded.
+- Crash recovery was tested by killing the process at step 2 and resuming to completion at step 7 — verified, not asserted.
+- `verify.py` rejects any report citing a URL the agent never fetched. Provenance is checked outside the model.
+
+`Python` · `DeepSeek API` · `schema validation` · `atomic checkpointing`
+
+---
+
 ### [python-algorithm-evaluation](https://github.com/yidakaitou/python-algorithm-evaluation)
 
 Separates **planning** from **execution** on algorithmic tasks. Three stages (plan → execute → verify), each scored independently.
