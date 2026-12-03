@@ -37,6 +37,22 @@ goal → decide → validate → execute → observe → checkpoint → verify
 
 ---
 
+### [xunshou](https://github.com/yidakaitou/xunshou)
+
+A Windows system that keeps watching CNC machines when nobody is looking at the screen — built for a shop floor, not a demo.
+
+The design goal was not "show data" but **a terminal that cannot be casually closed, that keeps collecting, and that escalates when an alarm is ignored**.
+
+- **Three defenses before trusting a reading**: out-of-range becomes `invalid` (never silently `normal`), state switches only after N consecutive readings, and the same alarm fires at most once per cooldown window.
+- **Runs as a Windows service** in the SYSTEM account — invisible in Task Manager, auto-restarts, survives the operator logging out. Written with pure `ctypes`, no `pywin32`.
+- **Three-tier exit protection**: minimize to tray (no verification), admin password (local), remote approval code (admin is off-site).
+- **Alarm escalation**: 5 minutes unacknowledged → remind, 15 minutes → supervisor. Notification without escalation is not monitoring.
+- **Optional LLM assistant** over any OpenAI-compatible endpoint — silent when unconfigured, and restricted to `https://` or `127.0.0.1` so a local Ollama instance works while an SSRF pivot does not.
+
+`Python` · `PySide6` · `SQLite` · `Windows service (ctypes)` · `DPAPI` · `Ollama`
+
+---
+
 ### [python-algorithm-evaluation](https://github.com/yidakaitou/python-algorithm-evaluation)
 
 Separates **planning** from **execution** on algorithmic tasks. Three stages (plan → execute → verify), each scored independently.
