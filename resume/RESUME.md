@@ -21,7 +21,19 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 
 ## TECHNICAL PROJECTS
 
-### 1. Autonomous Research Agent
+### 1. Xunshou - Industrial Equipment Monitor
+**Independent Engineering Project - https://github.com/yidakaitou/xunshou**
+
+- Built a Windows shop-floor monitoring system for CNC machines, designed around the constraint that the operator must not be able to stop collection.
+- Implemented three data defenses before trusting a reading: out-of-range values become "invalid" rather than silently "normal", state changes require N consecutive readings, and identical alarms have a cooldown window.
+- Wrapped the collector as a Windows service using pure ctypes (no pywin32), so it runs under SYSTEM, survives logout, and restarts automatically if killed.
+- Added three-tier exit protection: tray minimize, local admin password, and a remote approval code for when the administrator is off-site.
+- Integrated an optional LLM assistant over any OpenAI-compatible endpoint, restricted to HTTPS or localhost, which allows a local Ollama instance while blocking an SSRF pivot; the module is silent when unconfigured.
+- Fixed a proxy-routing bug in the LLM client: urllib forwarded 127.0.0.1 requests to the system proxy and returned 400, a failure that only appears on machines with a proxy configured.
+
+**Environment:** Python, PySide6, SQLite, Windows service API (ctypes), DPAPI, Ollama, Nuitka.
+
+### 2. Autonomous Research Agent
 **Independent Engineering Project - https://github.com/yidakaitou/research-agent**
 
 - Built a runnable agent that takes a research goal, gathers web evidence through validated tool calls, and produces a cited report verified against the evidence actually collected.
@@ -35,7 +47,7 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 
 **Environment:** Python, DeepSeek API, JSON schema validation, atomic checkpointing, HTTP tooling.
 
-### 2. Large-Scale MoE Deployment & Autonomous Security Analysis Pipeline
+### 3. Large-Scale MoE Deployment & Autonomous Security Analysis Pipeline
 **Independent Engineering Project**
 
 - Led the deployment of MiMo-V2.6-Flash-RL, a 309B-parameter MoE model with 15B active parameters, using vLLM and 2-GPU tensor parallelism.
@@ -50,7 +62,7 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 
 **Environment:** Python, vLLM 0.34.0, PyTorch 2.14.0, CUDA 13, FP8, MoE, Tensor Parallelism.
 
-### 3. LLM Reliability Evaluation & Agent Execution Framework
+### 4. LLM Reliability Evaluation & Agent Execution Framework
 **Independent Research & Engineering Project**
 
 - Designed controlled experiments to evaluate LLM reasoning, planning, execution, confidence calibration, and memory reliability.
@@ -65,7 +77,7 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 
 **Environment:** Python, algorithm evaluation, deterministic execution, LLM benchmarking, agent reliability, evidence validation.
 
-### 4. Qwen3 Agent Behavior Adaptation & Long-Run Reliability Testing
+### 5. Qwen3 Agent Behavior Adaptation & Long-Run Reliability Testing
 **Independent Engineering Project**
 
 - Developed a system-level behavior adaptation framework around Qwen3-4B, integrating agent orchestration, prompt control, and execution validation.
@@ -78,7 +90,7 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 
 **Environment:** Python, Qwen3, LLM evaluation, agent orchestration, LoRA, reliability testing.
 
-### 5. Spiking Neural Network Research & Evaluation
+### 6. Spiking Neural Network Research & Evaluation
 **Independent Research Project**
 
 - Developed and evaluated a 109M-parameter spiking neural network for emotion classification.
@@ -89,7 +101,7 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 
 **Environment:** Python, neural networks, spiking neural networks, model evaluation, experimental analysis.
 
-### 6. AI Video Generation Pipeline
+### 7. AI Video Generation Pipeline
 **Independent Engineering Project - https://github.com/yidakaitou/ai-video-pipeline**
 
 - Built an end-to-end generation pipeline orchestrating four model families: Flux (image), Wan 2.2 / LTX-2.5 (video), TRELLIS.2 (3D), and Blender (render).
@@ -101,18 +113,6 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 - Documented seven open gaps (clip concatenation, character consistency, uncalibrated QC thresholds) rather than presenting the pipeline as complete.
 
 **Environment:** Python, ComfyUI, Flux, Wan 2.2, LTX-2.5, TRELLIS.2, Blender, ffmpeg, Real-ESRGAN.
-
-### 7. Xunshou - Industrial Equipment Monitor
-**Independent Engineering Project - https://github.com/yidakaitou/xunshou**
-
-- Built a Windows shop-floor monitoring system for CNC machines, designed around the constraint that the operator must not be able to stop collection.
-- Implemented three data defenses before trusting a reading: out-of-range values become "invalid" rather than silently "normal", state changes require N consecutive readings, and identical alarms have a cooldown window.
-- Wrapped the collector as a Windows service using pure ctypes (no pywin32), so it runs under SYSTEM, survives logout, and restarts automatically if killed.
-- Added three-tier exit protection: tray minimize, local admin password, and a remote approval code for when the administrator is off-site.
-- Integrated an optional LLM assistant over any OpenAI-compatible endpoint, restricted to HTTPS or localhost, which allows a local Ollama instance while blocking an SSRF pivot; the module is silent when unconfigured.
-- Fixed a proxy-routing bug in the LLM client: urllib forwarded 127.0.0.1 requests to the system proxy and returned 400, a failure that only appears on machines with a proxy configured.
-
-**Environment:** Python, PySide6, SQLite, Windows service API (ctypes), DPAPI, Ollama, Nuitka.
 
 ## TECHNICAL SKILLS
 
