@@ -1,5 +1,7 @@
 # Jefred Zhou
 
+**周怿晨 · Zhou Yichen**
+
 **AI Systems Engineer | LLM Infrastructure | Agent Reliability & Evaluation**
 
 Urumqi, China - Open to Remote Contract / Full-Time Opportunities
