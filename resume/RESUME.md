@@ -1,6 +1,6 @@
 # Jefred Zhou
 
-**周怿晨 · Zhou Yichen**
+**Zhou Yichen**
 
 **AI Systems Engineer | LLM Infrastructure | Agent Reliability & Evaluation**
 
