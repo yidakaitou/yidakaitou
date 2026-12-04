@@ -21,48 +21,7 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 
 ## TECHNICAL PROJECTS
 
-### 1. Xunshou - Industrial Equipment Monitor
-**Independent Engineering Project - https://github.com/yidakaitou/xunshou**
-
-- Built a Windows shop-floor monitoring system for CNC machines, designed around the constraint that the operator must not be able to stop collection.
-- Implemented three data defenses before trusting a reading: out-of-range values become "invalid" rather than silently "normal", state changes require N consecutive readings, and identical alarms have a cooldown window.
-- Wrapped the collector as a Windows service using pure ctypes (no pywin32), so it runs under SYSTEM, survives logout, and restarts automatically if killed.
-- Added three-tier exit protection: tray minimize, local admin password, and a remote approval code for when the administrator is off-site.
-- Integrated an optional LLM assistant over any OpenAI-compatible endpoint, restricted to HTTPS or localhost, which allows a local Ollama instance while blocking an SSRF pivot; the module is silent when unconfigured.
-- Fixed a proxy-routing bug in the LLM client: urllib forwarded 127.0.0.1 requests to the system proxy and returned 400, a failure that only appears on machines with a proxy configured.
-
-**Environment:** Python, PySide6, SQLite, Windows service API (ctypes), DPAPI, Ollama, Nuitka.
-
-### 2. Autonomous Research Agent
-**Independent Engineering Project - https://github.com/yidakaitou/research-agent**
-
-- Built a runnable agent that takes a research goal, gathers web evidence through validated tool calls, and produces a cited report verified against the evidence actually collected.
-- Separated decision from execution: the LLM emits one JSON action per step, and the runtime validates the tool name and argument schema before execution, so an unknown tool is a hard failure rather than a retry.
-- Implemented atomic checkpointing that writes intent before execution and result after, so a killed run resumes without assuming the in-flight step succeeded.
-- Verified crash recovery by killing the process at step 2 and resuming to completion at step 7, with the final report still passing groundedness checks.
-- Added a programmatic verification layer that rejects reports citing sources the agent never fetched, separating provenance from plausibility.
-- Selected the verification approach empirically: on a six-question test set (four unanswerable, two known), self-consistency intercepted 50%, self-reported confidence 25%, and an external evidence gate 100% with zero false rejections. Stable fabrications score highest on self-consistency, which is why that signal fails.
-- Tested abstention separately: the model declined 33% of unanswerable questions unprompted and 100% when instructed, showing the higher number is instruction-following rather than knowledge-boundary detection.
-- Documented four real bugs found during construction, including a side-effect aliasing bug where the tool returned success but the run state never received the report.
-
-**Environment:** Python, DeepSeek API, JSON schema validation, atomic checkpointing, HTTP tooling.
-
-### 3. Large-Scale MoE Deployment & Autonomous Security Analysis Pipeline
-**Independent Engineering Project**
-
-- Led the deployment of MiMo-V2.6-Flash-RL, a 309B-parameter MoE model with 15B active parameters, using vLLM and 2-GPU tensor parallelism.
-- Configured FP8 inference, a 65,536-token context window, and concurrency of 4.
-- Deployed 162 GiB of model weights across 66 shards, implementing SHA-256 integrity verification before model serving.
-- Achieved approximately 129 tokens/sec after warm-up; distinguished kernel compilation and cache initialization effects from steady-state inference performance.
-- Built an automated security analysis pipeline integrating LLM inference, structured JSON outputs, browser automation, and programmatic validation.
-- Designed architecture-level execution safeguards, including action allowlists, bounded GET requests, execution intervals, and step limits.
-- Implemented differential security testing for SQL injection, IDOR, path traversal, and SSRF.
-- Built a programmatic claim-verification mechanism to distinguish confirmed findings from fabricated or unsupported claims.
-- Used an AI Agent as an execution assistant while directing deployment decisions, validation requirements, and technical evaluation.
-
-**Environment:** Python, vLLM 0.34.0, PyTorch 2.14.0, CUDA 13, FP8, MoE, Tensor Parallelism.
-
-### 4. LLM Reliability Evaluation & Agent Execution Framework
+### 1. LLM Reliability Evaluation & Agent Execution Framework
 **Independent Research & Engineering Project**
 
 - Designed controlled experiments to evaluate LLM reasoning, planning, execution, confidence calibration, and memory reliability.
@@ -76,8 +35,16 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 - Investigated memory contamination, retrieval consistency, incorrect knowledge updates, and generalization failures.
 
 **Environment:** Python, algorithm evaluation, deterministic execution, LLM benchmarking, agent reliability, evidence validation.
+### 2. Python Algorithm Evaluation
+**Independent Engineering Project - https://github.com/yidakaitou/python-algorithm-evaluation**
 
-### 5. Qwen3 Agent Behavior Adaptation & Long-Run Reliability Testing
+- Built a three-stage benchmark (plan -> execute -> verify) that scores planning and execution separately instead of collapsing them into one accuracy number.
+- Found that on 24 three-operation tasks, plan accuracy was 0.208 while direct execution stayed at 0.958 - the model omits a step when serializing a plan, yet still computes the answer correctly.
+- Documented that the assumed "plans well, executes badly" pattern reversed under a different prompt format, and reported the reversal rather than tuning the prompt until the expected number appeared.
+- 16 unit tests covering the oracle and the BFS planner; the whole suite runs offline.
+
+**Environment:** Python, pytest, Ollama / DeepSeek API, BFS search.
+### 3. Qwen3 Agent Behavior Adaptation & Long-Run Reliability Testing
 **Independent Engineering Project**
 
 - Developed a system-level behavior adaptation framework around Qwen3-4B, integrating agent orchestration, prompt control, and execution validation.
@@ -89,8 +56,20 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 - Separately experimented with Qwen3-1.7B LoRA fine-tuning using 899 real conversational samples, identifying mild overfitting through training and validation loss comparison.
 
 **Environment:** Python, Qwen3, LLM evaluation, agent orchestration, LoRA, reliability testing.
+### 4. Autonomous Research Agent
+**Independent Engineering Project - https://github.com/yidakaitou/research-agent**
 
-### 6. Spiking Neural Network Research & Evaluation
+- Built a runnable agent that takes a research goal, gathers web evidence through validated tool calls, and produces a cited report verified against the evidence actually collected.
+- Separated decision from execution: the LLM emits one JSON action per step, and the runtime validates the tool name and argument schema before execution, so an unknown tool is a hard failure rather than a retry.
+- Implemented atomic checkpointing that writes intent before execution and result after, so a killed run resumes without assuming the in-flight step succeeded.
+- Verified crash recovery by killing the process at step 2 and resuming to completion at step 7, with the final report still passing groundedness checks.
+- Added a programmatic verification layer that rejects reports citing sources the agent never fetched, separating provenance from plausibility.
+- Selected the verification approach empirically: on a six-question test set (four unanswerable, two known), self-consistency intercepted 50%, self-reported confidence 25%, and an external evidence gate 100% with zero false rejections. Stable fabrications score highest on self-consistency, which is why that signal fails.
+- Tested abstention separately: the model declined 33% of unanswerable questions unprompted and 100% when instructed, showing the higher number is instruction-following rather than knowledge-boundary detection.
+- Documented four real bugs found during construction, including a side-effect aliasing bug where the tool returned success but the run state never received the report.
+
+**Environment:** Python, DeepSeek API, JSON schema validation, atomic checkpointing, HTTP tooling.
+### 5. Spiking Neural Network Research & Evaluation
 **Independent Research Project**
 
 - Developed and evaluated a 109M-parameter spiking neural network for emotion classification.
@@ -100,8 +79,32 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 - Identified limitations in internal emotion representation and attractor-state collapse during recurrent self-driven experiments.
 
 **Environment:** Python, neural networks, spiking neural networks, model evaluation, experimental analysis.
+### 6. Large-Scale MoE Deployment & Autonomous Security Analysis Pipeline
+**Independent Engineering Project**
 
-### 7. AI Video Generation Pipeline
+- Led the deployment of MiMo-V2.6-Flash-RL, a 309B-parameter MoE model with 15B active parameters, using vLLM and 2-GPU tensor parallelism.
+- Configured FP8 inference, a 65,536-token context window, and concurrency of 4.
+- Deployed 162 GiB of model weights across 66 shards, implementing SHA-256 integrity verification before model serving.
+- Achieved approximately 129 tokens/sec after warm-up; distinguished kernel compilation and cache initialization effects from steady-state inference performance.
+- Built an automated security analysis pipeline integrating LLM inference, structured JSON outputs, browser automation, and programmatic validation.
+- Designed architecture-level execution safeguards, including action allowlists, bounded GET requests, execution intervals, and step limits.
+- Implemented differential security testing for SQL injection, IDOR, path traversal, and SSRF.
+- Built a programmatic claim-verification mechanism to distinguish confirmed findings from fabricated or unsupported claims.
+- Used an AI Agent as an execution assistant while directing deployment decisions, validation requirements, and technical evaluation.
+
+**Environment:** Python, vLLM 0.34.0, PyTorch 2.14.0, CUDA 13, FP8, MoE, Tensor Parallelism.
+### 7. Xunshou - Industrial Equipment Monitor
+**Independent Engineering Project - https://github.com/yidakaitou/xunshou**
+
+- Built a Windows shop-floor monitoring system for CNC machines, designed around the constraint that the operator must not be able to stop collection.
+- Implemented three data defenses before trusting a reading: out-of-range values become "invalid" rather than silently "normal", state changes require N consecutive readings, and identical alarms have a cooldown window.
+- Wrapped the collector as a Windows service using pure ctypes (no pywin32), so it runs under SYSTEM, survives logout, and restarts automatically if killed.
+- Added three-tier exit protection: tray minimize, local admin password, and a remote approval code for when the administrator is off-site.
+- Integrated an optional LLM assistant over any OpenAI-compatible endpoint, restricted to HTTPS or localhost, which allows a local Ollama instance while blocking an SSRF pivot; the module is silent when unconfigured.
+- Fixed a proxy-routing bug in the LLM client: urllib forwarded 127.0.0.1 requests to the system proxy and returned 400, a failure that only appears on machines with a proxy configured.
+
+**Environment:** Python, PySide6, SQLite, Windows service API (ctypes), DPAPI, Ollama, Nuitka.
+### 8. AI Video Generation Pipeline
 **Independent Engineering Project - https://github.com/yidakaitou/ai-video-pipeline**
 
 - Built an end-to-end generation pipeline orchestrating four model families: Flux (image), Wan 2.2 / LTX-2.5 (video), TRELLIS.2 (3D), and Blender (render).
@@ -113,7 +116,6 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 - Documented seven open gaps (clip concatenation, character consistency, uncalibrated QC thresholds) rather than presenting the pipeline as complete.
 
 **Environment:** Python, ComfyUI, Flux, Wan 2.2, LTX-2.5, TRELLIS.2, Blender, ffmpeg, Real-ESRGAN.
-
 ## TECHNICAL SKILLS
 
 **Programming & Execution**
@@ -138,6 +140,14 @@ Interested in AI infrastructure, LLM evaluation, agent engineering, and AI relia
 - Benchmark design and quantitative evaluation
 - Latency and long-run stability testing
 - Security testing and programmatic claim verification
+
+**Evaluation & Measurement**
+- Agreement and consistency statistics (macro recall, per-class breakdown)
+- Calibration metrics (ECE, Brier, reliability bins) and discrimination analysis
+- Repeated-run stability: drift detection, variance across seeds, long-run soak tests
+- Reproducibility: deterministic oracles, regenerated results files, offline test suites
+- Experiment logging: pinned model and config per run, versioned evaluation assets
+- Dataset preparation: format checks, de-identification, schema validation
 
 **Generative Media & Workflow Orchestration**
 - ComfyUI workflow design and model routing
